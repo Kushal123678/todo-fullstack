@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: "Inter", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(135deg,
+            #eef2ff,
+            #f8fafc,
+            #e0f2fe);
+
+    overflow-x: hidden;
+}
+
+
+.background-shape {
+    position: fixed;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    opacity: 0.5;
+
+    z-index: -1;
+}
+
+
+.shape-1 {
+    width: 350px;
+    height: 350px;
+
+    top: -120px;
+    left: -100px;
+
+    background: #818cf8;
+}
+
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+
+    bottom: -100px;
+    right: -80px;
+
+    background: #38bdf8;
+}
+
+
+/* Main container */
+
+.container {
+    width: 100%;
+    max-width: 680px;
+
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.12);
+}
+
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 32px;
+}
+
+
+.logo {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg,
+            #6366f1,
+            #8b5cf6);
+
+    color: white;
+
+    font-size: 26px;
+    font-weight: bold;
+
+    box-shadow:
+        0 10px 25px rgba(99, 102, 241, 0.3);
+}
+
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #111827;
+
+    margin-bottom: 5px;
+}
+
+
+.header p {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* Input section */
+
+.task-input-container {
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+
+#taskInput {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background: white;
+
+    font-size: 15px;
+
+    color: #1e293b;
+
+    transition: 0.2s;
+}
+
+
+#taskInput::placeholder {
+    color: #94a3b8;
+}
+
+
+#taskInput:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+
+.add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 130px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    padding: 0 18px;
+
+    background:
+        linear-gradient(135deg,
+            #6366f1,
+            #7c3aed);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow:
+        0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+
+.add-button span {
+    font-size: 21px;
+    font-weight: 400;
+}
+
+
+.add-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(99, 102, 241, 0.35);
+}
+
+
+.add-button:active {
+    transform: translateY(0);
+}
+
+
+/* Task summary */
+
+.task-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 13px;
+}
+
+
+#taskCounter {
+    color: #475569;
+    font-weight: 600;
+}
+
+
+.summary-text {
+    color: #94a3b8;
+}
+
+
+/* Task list */
+
+.task-list {
+    margin-top: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px;
+
+    background: white;
+
+    border: 1px solid #eef2f7;
+
+    border-radius: 15px;
+
+    transition: 0.2s;
+
+    animation: appear 0.3s ease;
+}
+
+
+.task:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+
+.task-left {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+.task-left input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+
+    cursor: pointer;
+
+    accent-color: #6366f1;
+}
+
+
+.task-left span {
+    color: #334155;
+
+    font-size: 15px;
+
+    word-break: break-word;
+}
+
+
+/* Completed task */
+
+.completed {
+    color: #94a3b8 !important;
+
+    text-decoration: line-through;
+}
+
+
+/* Delete button */
+
+.delete-btn {
+    border: none;
+
+    padding: 9px 13px;
+
+    border-radius: 10px;
+
+    background: #fff1f2;
+
+    color: #e11d48;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.delete-btn:hover {
+    background: #e11d48;
+
+    color: white;
+}
+
+
+/* Empty state */
+
+.empty-state {
+    text-align: center;
+
+    padding: 45px 20px 20px;
+
+    color: #64748b;
+}
+
+
+.empty-icon {
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #6366f1;
+
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+.empty-state h3 {
+    color: #334155;
+
+    margin-bottom: 7px;
+
+    font-size: 17px;
+}
+
+
+.empty-state p {
+    font-size: 13px;
+}
+
+
+/* Animation */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+
+    .container {
+        padding: 25px 20px;
+        margin-top: 30px;
+    }
+
+
+    .task-input-container {
+        flex-direction: column;
+    }
+
+
+    .add-button {
+        height: 52px;
+    }
+
+
+    h1 {
+        font-size: 24px;
+    }
+
+}
+
+.task-summary {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#taskCounter {
+    font-size: 14px;
+    color: #666;
+    font-weight: bold;
+}
